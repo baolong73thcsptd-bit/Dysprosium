@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dysprosium (Dy) - Nguyên Tố Đất Hiếm Siêu Từ Tính (Z = 66)</title>
+    <style>
+        :root {
+            --bg-dark: #060913;
+            --bg-card: rgba(15, 23, 42, 0.72);
+            --border-glass: rgba(56, 189, 248, 0.22);
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --accent-amber: #fbbf24;
+            --accent-emerald: #34d399;
+            --accent-rose: #fb7185;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(129, 140, 248, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.95) 0%, #060913 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(6, 9, 19, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #060913;
+            padding: 0.25rem 0.65rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1rem;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.25s;
+        }
+
+        nav a:hover {
+            color: var(--accent-primary);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 5% 4rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 2.5rem;
+            align-items: center;
+            margin-bottom: 3.5rem;
+        }
+
+        @media (max-width: 960px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--accent-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #ffffff, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.08rem;
+            margin-bottom: 1.75rem;
+            max-width: 620px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-top: 0.25rem;
+        }
+
+        /* Element Card */
+        .element-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92));
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(56, 189, 248, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .element-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .shells-list {
+            text-align: right;
+            font-size: 0.85rem;
+            line-height: 1.35;
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+
+        .element-symbol {
+            font-size: 5.5rem;
+            font-weight: 900;
+            text-align: center;
+            line-height: 1.05;
+            margin: 0.5rem 0;
+            background: linear-gradient(180deg, #ffffff 20%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
+        }
+
+        .element-name {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .element-config {
+            text-align: center;
+            font-family: monospace;
+            color: var(--accent-amber);
+            font-size: 0.95rem;
+            margin-top: 0.35rem;
+        }
+
+        .element-category {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Section Titles */
+        .section-header {
+            margin-bottom: 1.75rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+        }
+
+        /* 3D Atom Simulator Section */
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 0.85fr;
+            gap: 1.75rem;
+            margin-bottom: 3.5rem;
+        }
+
+        @media (max-width: 960px) {
+            .lab-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .canvas-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 1.25rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        #atomCanvas {
+            width: 100%;
+            height: 460px;
+            border-radius: 14px;
+            background: radial-gradient(circle at center, #0f172a 0%, #04070f 100%);
+            cursor: grab;
+            display: block;
+        }
+
+        #atomCanvas:active {
+            cursor: grabbing;
+        }
+
+        .canvas-hint {
+            position: absolute;
+            top: 1.9rem;
+            left: 1.9rem;
+            background: rgba(6, 9, 19, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn {
+            background: rgba(30, 41, 59, 0.9);
+            color: var(--text-main);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 0.55rem 1rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: var(--accent-primary);
+        }
+
+        .btn.active {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #060913;
+            border-color: transparent;
+        }
+
+        .panel-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(12px);
+        }
+
+        .shell-breakdown {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .shell-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.65);
+            padding: 0.55rem 0.85rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent-primary);
+            font-size: 0.9rem;
+        }
+
+        .shell-row.highlight-4f {
+            border-left-color: var(--accent-amber);
+            background: rgba(251, 191, 36, 0.08);
+        }
+
+        /* Interactive Physics Lab: Magnetic Moment & NdFeB Coercivity */
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
+            margin-bottom: 3.5rem;
+        }
+
+        @media (max-width: 860px) {
+            .sim-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sim-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 1.75rem;
+            backdrop-filter: blur(12px);
+        }
+
+        .sim-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-primary);
+        }
+
+        .slider-group {
+            margin: 1.25rem 0;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 0.45rem;
+            font-weight: 600;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .phase-display {
+            background: rgba(6, 9, 19, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 1.15rem;
+            margin-top: 1rem;
+        }
+
+        .phase-badge {
+            display: inline-block;
+            padding: 0.25rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .spin-visual {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 75px;
+            margin-top: 0.75rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 10px;
+            padding: 0 1rem;
+        }
+
+        .spin-arrow {
+            font-size: 1.65rem;
+            font-weight: 900;
+            transition: transform 0.4s ease, color 0.4s ease;
+        }
+
+        /* Properties Table */
+        .props-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .prop-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 1.35rem;
+        }
+
+        .prop-card h4 {
+            color: var(--accent-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 0.85rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.45rem;
+        }
+
+        .prop-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.45rem 0;
+            font-size: 0.92rem;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+        }
+
+        .prop-item:last-child {
+            border-bottom: none;
+        }
+
+        .prop-item span:first-child {
+            color: var(--text-muted);
+        }
+
+        .prop-item span:last-child {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* Applications */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .app-card {
+            background: linear-gradient(160deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.55));
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            padding: 1.5rem;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .app-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+        }
+
+        .app-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .app-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .app-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 5%;
+            border-top: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <span class="logo-badge">Dy · 66</span>
+        <span>DYSPROSIUM LAB</span>
+    </div>
+    <nav>
+        <a href="#atom-3d">Mô Hình Nguyên Tử 3D</a>
+        <a href="#physics-lab">Phòng Thí Nghiệm Từ Tính</a>
+        <a href="#properties">Thông Số Khoa Học</a>
+        <a href="#applications">Ứng Dụng Công Nghệ</a>
+    </nav>
+</header>
+
+<main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div>
+            <span class="hero-tag">Họ Lanthanide · Đất Hiếm Nặng</span>
+            <h1>Dysprosium (Dy)</h1>
+            <p>
+                Bắt nguồn từ tiếng Hy Lạp <em>"dysprositos"</em> nghĩa là <strong>"khó tiếp cận"</strong>, Dysprosium sở hữu momen từ nguyên tử lớn bậc nhất trong bảng tuần hoàn (10,65 &mu;<sub>B</sub>), đóng vai trò then chốt giúp nam châm siêu mạnh duy trì từ tính ở nhiệt độ cao trong động cơ xe điện và tua-bin gió.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <div class="stat-label">Số hiệu nguyên tử</div>
+                    <div class="stat-value">66</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Khối lượng nguyên tử</div>
+                    <div class="stat-value">162,50 u</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Momen từ hiệu dụng</div>
+                    <div class="stat-value">10,65 &mu;<sub>B</sub></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="element-card">
+            <div class="element-card-top">
+                <span>66</span>
+                <div class="shells-list">
+                    2<br>8<br>18<br>28<br>8<br>2
+                </div>
+            </div>
+            <div class="element-symbol">Dy</div>
+            <div class="element-name">DYSPROSIUM</div>
+            <div class="element-config">[Xe] 4f<sup>10</sup> 6s<sup>2</sup></div>
+            <div class="element-category">Kim loại đất hiếm · Cấu trúc lục giác xếp chặt (HCP)</div>
+        </div>
+    </section>
+
+    <!-- 3D Interactive Atom Model -->
+    <section id="atom-3d">
+        <div class="section-header">
+            <h2>⚛️ Mô Hình Nguyên Tử 3D Tương Tác (66 Electron)</h2>
+            <p>Quan sát cấu trúc 6 lớp vỏ electron của Dysprosium và phân lớp <strong>4f<sup>10</sup></strong> tạo nên dị hướng từ tính khổng lồ.</p>
+        </div>
+
+        <div class="lab-grid">
+            <div class="canvas-wrapper">
+                <div class="canvas-hint">🖱️ Kéo chuột để xoay 360° · Cuộn để thu phóng</div>
+                <canvas id="atomCanvas"></canvas>
+                <div class="controls-bar">
+                    <button class="btn active" id="btnToggleSpin">⏸ Tạm dừng quay</button>
+                    <button class="btn" id="btnHighlight4f">✨ Nổi bật phân lớp 4f¹⁰</button>
+                    <button class="btn" id="btnResetView">🎯 Đặt lại góc nhìn</button>
+                </div>
+            </div>
+
+            <div class="panel-box">
+                <div>
+                    <h3 style="color: var(--accent-primary); margin-bottom: 0.4rem;">Cấu Hình Lớp Vỏ Electron</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">
+                        66 electron phân bố trên 6 mức năng lượng chính (K &rarr; P). Lớp N chứa tới 28 electron với 10 electron ở phân lớp 4f.
+                    </p>
+                    <div class="shell-breakdown">
+                        <div class="shell-row"><span>Lớp 1 (K) — 1s²</span><strong>2 e⁻</strong></div>
+                        <div class="shell-row"><span>Lớp 2 (L) — 2s² 2p⁶</span><strong>8 e⁻</strong></div>
+                        <div class="shell-row"><span>Lớp 3 (M) — 3s² 3p⁶ 3d¹⁰</span><strong>18 e⁻</strong></div>
+                        <div class="shell-row highlight-4f">
+                            <span>Lớp 4 (N) — 4s² 4p⁶ 4d¹⁰ <strong>4f¹⁰</strong></span>
+                            <strong style="color: var(--accent-amber);">28 e⁻</strong>
+                        </div>
+                        <div class="shell-row"><span>Lớp 5 (O) — 5s² 5p⁶</span><strong>8 e⁻</strong></div>
+                        <div class="shell-row"><span>Lớp 6 (P) — 6s²</span><strong>2 e⁻</strong></div>
+                    </div>
+                </div>
+                <div style="margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.85rem; color: var(--text-muted);">
+                    💡 <strong>Cơ chế từ tính:</strong> 4 electron độc thân kết hợp với momen quỹ đạo lớn của lớp 4f¹⁰ tạo ra dị hướng từ tinh thể cực mạnh ở nhiệt độ thấp.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Physics Simulations -->
+    <section id="physics-lab">
+        <div class="section-header">
+            <h2>🧲 Phòng Thí Nghiệm Từ Tính & Hợp Kim NdFeB-Dy</h2>
+            <p>Khám phá hai đặc tính vật lý quan trọng nhất của Dysprosium qua mô phỏng tương tác trực tiếp.</p>
+        </div>
+
+        <div class="sim-grid">
+            <!-- Simulation 1: Magnetic Phase Transition -->
+            <div class="sim-card">
+                <h3>1. Chuyển Pha Từ Tính Theo Nhiệt Độ</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">
+                    Dysprosium trải qua 3 trạng thái từ tính rõ rệt khi thay đổi nhiệt độ từ vùng siêu lạnh lên nhiệt độ phòng.
+                </p>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <span>Nhiệt độ môi trường:</span>
+                        <span id="tempValue" style="color: var(--accent-primary);">120 K (-153 °C)</span>
+                    </div>
+                    <input type="range" id="tempSlider" min="20" max="300" value="120">
+                </div>
+
+                <div class="phase-display">
+                    <span class="phase-badge" id="phaseBadge" style="background: rgba(129, 140, 248, 0.25); color: #a5b4fc;">
+                        PHA PHẢN SẮT TỪ XOẮN ỐC (85 K – 179 K)
+                    </span>
+                    <p id="phaseDesc" style="font-size: 0.88rem; color: var(--text-muted);">
+                        Các momen từ nguyên tử xếp song song trong từng lớp lục giác nhưng góc quay dịch chuyển xoắn ốc giữa các lớp kế tiếp.
+                    </p>
+                    <div class="spin-visual" id="spinContainer">
+                        <span class="spin-arrow">↗</span>
+                        <span class="spin-arrow">→</span>
+                        <span class="spin-arrow">↘</span>
+                        <span class="spin-arrow">↓</span>
+                        <span class="spin-arrow">↙</span>
+                        <span class="spin-arrow">←</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulation 2: NdFeB Magnet Coercivity Boost -->
+            <div class="sim-card">
+                <h3>2. Gia Cường Lực Kháng Từ Nam Châm Xe Điện</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">
+                    Pha thêm <strong>Dysprosium (Dy)</strong> vào nam châm Neodymium (Nd₂Fe₁₄B) giúp chống mất từ khi động cơ nóng lên 180 °C.
+                </p>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <span>Hàm lượng Dysprosium pha tạp:</span>
+                        <span id="dyPercentValue" style="color: var(--accent-amber);">4.0% khối lượng</span>
+                    </div>
+                    <input type="range" id="dySlider" min="0" max="10" step="0.5" value="4">
+                </div>
+
+                <div class="phase-display">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.6rem; font-size: 0.9rem;">
+                        <span>Nhiệt độ vận hành tối đa:</span>
+                        <strong id="maxOpTemp" style="color: var(--accent-emerald);">148 °C</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.6rem; font-size: 0.9rem;">
+                        <span>Lực kháng từ nội tại (H<sub>cj</sub>):</span>
+                        <strong id="coercivityVal" style="color: var(--accent-primary);">1.88 MA/m</strong>
+                    </div>
+                    <div style="width: 100%; height: 10px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden; margin-top: 0.75rem;">
+                        <div id="coercivityBar" style="width: 64%; height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width 0.25s;"></div>
+                    </div>
+                    <p id="magnetNote" style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.65rem;">
+                        Đạt chuẩn cho động cơ kéo xe điện (EV) và máy phát điện tua-bin gió ngoài khơi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scientific Properties -->
+    <section id="properties">
+        <div class="section-header">
+            <h2>📊 Thông Số Vật Lý & Hóa Học Chi Tiết</h2>
+            <p>Dữ liệu tiêu chuẩn của nguyên tố Dysprosium ở điều kiện chuẩn.</p>
+        </div>
+
+        <div class="props-grid">
+            <div class="prop-card">
+                <h4>Thông Tin Cơ Bản</h4>
+                <div class="prop-item"><span>Ký hiệu hóa học</span><span>Dy</span></div>
+                <div class="prop-item"><span>Số hiệu nguyên tử (Z)</span><span>66</span></div>
+                <div class="prop-item"><span>Phân nhóm</span><span>Lanthanide (Chu kỳ 6)</span></div>
+                <div class="prop-item"><span>Người phát hiện</span><span>Paul-Émile Lecoq de Boisbaudran (1886)</span></div>
+                <div class="prop-item"><span>Trạng thái oxy hóa phổ biến</span><span>+3 (ưu thế), +2, +4</span></div>
+            </div>
+
+            <div class="prop-card">
+                <h4>Tính Chất Vật Lý</h4>
+                <div class="prop-item"><span>Màu sắc & ngoại quan</span><span>Trắng bạc ánh kim, mềm</span></div>
+                <div class="prop-item"><span>Khối lượng riêng (20 °C)</span><span>8,540 g/cm³</span></div>
+                <div class="prop-item"><span>Nhiệt độ nóng chảy</span><span>1.412 °C (1.685 K)</span></div>
+                <div class="prop-item"><span>Nhiệt độ sôi</span><span>2.567 °C (2.840 K)</span></div>
+                <div class="prop-item"><span>Cấu trúc tinh thể</span><span>Lục giác xếp chặt (HCP)</span></div>
+            </div>
+
+            <div class="prop-card">
+                <h4>Đặc Tính Từ & Hạt Nhân</h4>
+                <div class="prop-item"><span>Điểm Curie (Sắt từ)</span><span>85 K (-188 °C)</span></div>
+                <div class="prop-item"><span>Điểm Néel (Phản sắt từ)</span><span>179 K (-94 °C)</span></div>
+                <div class="prop-item"><span>Tiết diện hấp thụ neutron nhiệt</span><span>994 barn (rất cao)</span></div>
+                <div class="prop-item"><span>Đồng vị bền tự nhiên</span><span>7 đồng vị (¹⁶⁴Dy chiếm 28,2%)</span></div>
+                <div class="prop-item"><span>Độ âm điện (Pauling)</span><span>1,22</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications -->
+    <section id="applications">
+        <div class="section-header">
+            <h2>🚀 Ứng Dụng Công Nghệ Chiến Lược</h2>
+            <p>Tại sao Dysprosium được xếp vào nhóm khoáng sản chiến lược toàn cầu?</p>
+        </div>
+
+        <div class="apps-grid">
+            <div class="app-card">
+                <div class="app-icon">🚗</div>
+                <h3>Nam Châm Động Cơ Xe Điện & Tua-bin Gió</h3>
+                <p>Bổ sung 2–6% Dy vào nam châm NdFeB ngăn chặn hiện tượng khử từ do nhiệt độ cao bên trong rotor động cơ điện hiệu suất cao.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">☢️</div>
+                <h3>Thanh Điều Khiển Lò Phản Ứng Hạt Nhân</h3>
+                <p>Nhờ tiết diện bắt neutron nhiệt lớn (994 barn) và không bị trương nở khi chiếu xạ lâu dài, hợp kim Dy-Ti được dùng làm thanh hấp thụ neutron.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">🔊</div>
+                <h3>Hợp Kim Siêu Từ Giảo Terfenol-D</h3>
+                <p>Hợp kim Tb₀.₃Dy₀.₇Fe₂ biến dạng cơ học mạnh khi đặt trong từ trường, ứng dụng trong hệ thống sonar hải quân, cảm biến chính xác và loa siêu âm.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">💡</div>
+                <h3>Đèn Halogen Kim Loại & Lưu Trữ Dữ Liệu</h3>
+                <p>Muối Dysprosium iodide phát phổ ánh sáng trắng cường độ cao trong đèn chiếu sáng sân vận động; màng mỏng Dy-Fe-Co dùng trong đĩa quang từ.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Mô phỏng trực quan nguyên tố Dysprosium (Dy · Z = 66) — Thiết kế tương tác độc lập HTML5/Canvas.
+</footer>
+
+<script>
+    // ==========================================
+    // 1. 3D INTERACTIVE ATOM MODEL (66 ELECTRONS)
+    // ==========================================
+    const canvas = document.getElementById('atomCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width, height;
+    function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+        width = rect.width;
+        height = rect.height;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Shell configuration for Dysprosium (Z = 66): [2, 8, 18, 28, 8, 2]
+    const shellsData = [
+        { count: 2,  radius: 44,  speed: 0.032, color: '#38bdf8', tiltX: 0.35,  tiltY: 0.15, is4f: false },
+        { count: 8,  radius: 72,  speed: 0.025, color: '#60a5fa', tiltX: -0.45, tiltY: 0.35, is4f: false },
+        { count: 18, radius: 104, speed: 0.019, color: '#818cf8', tiltX: 0.65,  tiltY: -0.35, is4f: false },
+        { count: 28, radius: 140, speed: 0.014, color: '#38bdf8', tiltX: -0.25, tiltY: -0.55, is4f: true },
+        { count: 8,  radius: 174, speed: 0.010, color: '#34d399', tiltX: 0.50,  tiltY: 0.45, is4f: false },
+        { count: 2,  radius: 204, speed: 0.007, color: '#f472b6', tiltX: -0.60, tiltY: 0.20, is4f: false }
+    ];
+
+    const electrons = [];
+    shellsData.forEach((shell, sIdx) => {
+        for (let i = 0; i < shell.count; i++) {
+            const angle = (i / shell.count) * Math.PI * 2;
+            // Mark 10 electrons in shell 4 (index 3) as 4f^10 electrons
+            const is4fElectron = shell.is4f && i < 10;
+            electrons.push({
+                shellIdx: sIdx,
+                angle: angle,
+                radius: shell.radius,
+                speed: shell.speed,
+                color: shell.color,
+                tiltX: shell.tiltX,
+                tiltY: shell.tiltY,
+                is4fElectron: is4fElectron
+            });
+        }
+    });
+
+    let rotX = 0.25;
+    let rotY = 0.35;
+    let zoom = 1.0;
+    let isSpinning = true;
+    let highlight4f = false;
+    let isDragging = false;
+    let lastMouseX = 0;
+    let lastMouseY = 0;
+
+    canvas.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+    });
+
+    window.addEventListener('mouseup', () => {
+        isDragging = false;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastMouseX;
+        const dy = e.clientY - lastMouseY;
+        rotY += dx * 0.007;
+        rotX += dy * 0.007;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+    });
+
+    canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoom += e.deltaY * -0.0008;
+        zoom = Math.min(Math.max(0.55, zoom), 1.85);
+    }, { passive: false });
+
+    // Touch support
+    canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+            isDragging = true;
+            lastMouseX = e.touches[0].clientX;
+            lastMouseY = e.touches[0].clientY;
+        }
+    });
+    canvas.addEventListener('touchend', () => { isDragging = false; });
+    canvas.addEventListener('touchmove', (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - lastMouseX;
+        const dy = e.touches[0].clientY - lastMouseY;
+        rotY += dx * 0.008;
+        rotX += dy * 0.008;
+        lastMouseX = e.touches[0].clientX;
+        lastMouseY = e.touches[0].clientY;
+    });
+
+    function rotate3D(x, y, z, ax, ay) {
+        // Rotate around X
+        let y1 = y * Math.cos(ax) - z * Math.sin(ax);
+        let z1 = y * Math.sin(ax) + z * Math.cos(ax);
+        // Rotate around Y
+        let x2 = x * Math.cos(ay) + z1 * Math.sin(ay);
+        let z2 = -x * Math.sin(ay) + z1 * Math.cos(ay);
+        return { x: x2, y: y1, z: z2 };
+    }
+
+    function drawAtom() {
+        ctx.clearRect(0, 0, width, height);
+        const cx = width / 2;
+        const cy = height / 2;
+        const scaleBase = Math.min(width, height) / 480 * zoom;
+
+        // Draw orbit rings
+        shellsData.forEach(shell => {
+            ctx.beginPath();
+            const steps = 72;
+            for (let i = 0; i <= steps; i++) {
+                const theta = (i / steps) * Math.PI * 2;
+                let px = Math.cos(theta) * shell.radius * scaleBase;
+                let py = Math.sin(theta) * shell.radius * scaleBase;
+                let pz = 0;
+
+                // Apply shell intrinsic tilt
+                let p1 = rotate3D(px, py, pz, shell.tiltX, shell.tiltY);
+                // Apply global user camera rotation
+                let p2 = rotate3D(p1.x, p1.y, p1.z, rotX, rotY);
+
+                const perspective = 600 / (600 + p2.z);
+                const sx = cx + p2.x * perspective;
+                const sy = cy + p2.y * perspective;
+
+                if (i === 0) ctx.moveTo(sx, sy);
+                else ctx.lineTo(sx, sy);
+            }
+            ctx.strokeStyle = (highlight4f && shell.is4f)
+                ? 'rgba(251, 191, 36, 0.45)'
+                : 'rgba(148, 163, 184, 0.14)';
+            ctx.lineWidth = (highlight4f && shell.is4f) ? 1.8 : 1;
+            ctx.stroke();
+        });
+
+        // Collect renderable items (nucleus + 66 electrons) for Z-sorting
+        const renderQueue = [];
+
+        // Nucleus
+        renderQueue.push({
+            type: 'nucleus',
+            x: cx,
+            y: cy,
+            z: 0,
+            radius: 18 * scaleBase
+        });
+
+        // Electrons
+        electrons.forEach(el => {
+            if (isSpinning) {
+                el.angle += el.speed;
+            }
+            let px = Math.cos(el.angle) * el.radius * scaleBase;
+            let py = Math.sin(el.angle) * el.radius * scaleBase;
+            let pz = 0;
+
+            let p1 = rotate3D(px, py, pz, el.tiltX, el.tiltY);
+            let p2 = rotate3D(p1.x, p1.y, p1.z, rotX, rotY);
+
+            const perspective = 600 / (600 + p2.z);
+            renderQueue.push({
+                type: 'electron',
+                x: cx + p2.x * perspective,
+                y: cy + p2.y * perspective,
+                z: p2.z,
+                radius: (el.is4fElectron && highlight4f ? 4.8 : 3.2) * perspective * Math.max(0.75, scaleBase),
+                color: (el.is4fElectron && highlight4f) ? '#fbbf24' : el.color,
+                is4fHighlighted: el.is4fElectron && highlight4f
+            });
+        });
+
+        // Sort back-to-front
+        renderQueue.sort((a, b) => b.z - a.z);
+
+        renderQueue.forEach(item => {
+            if (item.type === 'nucleus') {
+                const grad = ctx.createRadialGradient(
+                    item.x - item.radius * 0.3, item.y - item.radius * 0.3, 2,
+                    item.x, item.y, item.radius * 1.6
+                );
+                grad.addColorStop(0, '#ffffff');
+                grad.addColorStop(0.35, '#38bdf8');
+                grad.addColorStop(0.75, '#4f46e5');
+                grad.addColorStop(1, 'rgba(79, 70, 229, 0)');
+
+                ctx.beginPath();
+                ctx.arc(item.x, item.y, item.radius * 1.6, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `bold ${Math.max(10, Math.round(11 * scaleBase))}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('66p 97n', item.x, item.y);
+            } else {
+                ctx.beginPath();
+                ctx.arc(item.x, item.y, item.radius, 0, Math.PI * 2);
+                ctx.fillStyle = item.color;
+                if (item.is4fHighlighted) {
+                    ctx.shadowColor = '#fbbf24';
+                    ctx.shadowBlur = 12;
+                } else {
+                    ctx.shadowBlur = 0;
+                }
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        });
+
+        requestAnimationFrame(drawAtom);
+    }
+    drawAtom();
+
+    // Controls
+    const btnToggleSpin = document.getElementById('btnToggleSpin');
+    btnToggleSpin.addEventListener('click', () => {
+        isSpinning = !isSpinning;
+        btnToggleSpin.textContent = isSpinning ? '⏸ Tạm dừng quay' : '▶ Tiếp tục quay';
+        btnToggleSpin.classList.toggle('active', isSpinning);
+    });
+
+    const btnHighlight4f = document.getElementById('btnHighlight4f');
+    btnHighlight4f.addEventListener('click', () => {
+        highlight4f = !highlight4f;
+        btnHighlight4f.classList.toggle('active', highlight4f);
+    });
+
+    document.getElementById('btnResetView').addEventListener('click', () => {
+        rotX = 0.25;
+        rotY = 0.35;
+        zoom = 1.0;
+    });
+
+    // ==========================================
+    // 2. MAGNETIC PHASE TRANSITION SIMULATOR
+    // ==========================================
+    const tempSlider = document.getElementById('tempSlider');
+    const tempValue = document.getElementById('tempValue');
+    const phaseBadge = document.getElementById('phaseBadge');
+    const phaseDesc = document.getElementById('phaseDesc');
+    const spinArrows = document.querySelectorAll('.spin-arrow');
+
+    function updateTempSim() {
+        const k = parseInt(tempSlider.value, 10);
+        const c = k - 273;
+        tempValue.textContent = `${k} K (${c} °C)`;
+
+        if (k < 85) {
+            phaseBadge.textContent = 'PHA SẮT TỪ MẠNH (< 85 K)';
+            phaseBadge.style.background = 'rgba(52, 211, 153, 0.22)';
+            phaseBadge.style.color = '#34d399';
+            phaseDesc.textContent = 'Dưới điểm Curie 85 K, toàn bộ momen từ nguyên tử Dysprosium khóa chặt song song theo trục dễ từ hóa, tạo từ trường nội tại cực mạnh.';
+            spinArrows.forEach(arrow => {
+                arrow.textContent = '↑';
+                arrow.style.transform = 'rotate(0deg)';
+                arrow.style.color = '#34d399';
+            });
+        } else if (k <= 179) {
+            phaseBadge.textContent = 'PHA PHẢN SẮT TỪ XOẮN ỐC (85 K – 179 K)';
+            phaseBadge.style.background = 'rgba(129, 140, 248, 0.25)';
+            phaseBadge.style.color = '#a5b4fc';
+            phaseDesc.textContent = 'Giữa điểm Curie (85 K) và điểm Néel (179 K), các lớp momen từ xếp song song nội bộ nhưng xoay góc xoắn ốc đều đặn dọc theo trục tinh thể c.';
+            const spiralAngles = [-35, -10, 20, 55, 95, 140];
+            spinArrows.forEach((arrow, idx) => {
+                arrow.textContent = '↑';
+                arrow.style.transform = `rotate(${spiralAngles[idx]}deg)`;
+                arrow.style.color = '#818cf8';
+            });
+        } else {
+            phaseBadge.textContent = 'PHA THUẬN TỪ (> 179 K)';
+            phaseBadge.style.background = 'rgba(251, 113, 133, 0.22)';
+            phaseBadge.style.color = '#fb7185';
+            phaseDesc.textContent = 'Trên điểm Néel 179 K (bao gồm nhiệt độ phòng), dao động nhiệt phá vỡ trật tự từ tầm xa; các spin định hướng ngẫu nhiên nhưng có độ cảm từ thuận rất cao.';
+            const randomAngles = [42, -115, 165, -28, 88, -150];
+            spinArrows.forEach((arrow, idx) => {
+                arrow.textContent = '↑';
+                arrow.style.transform = `rotate(${randomAngles[idx] + (k % 30)}deg)`;
+                arrow.style.color = '#fb7185';
+            });
+        }
+    }
+    tempSlider.addEventListener('input', updateTempSim);
+    updateTempSim();
+
+    // ==========================================
+    // 3. NdFeB-Dy COERCIVITY SIMULATOR
+    // ==========================================
+    const dySlider = document.getElementById('dySlider');
+    const dyPercentValue = document.getElementById('dyPercentValue');
+    const maxOpTemp = document.getElementById('maxOpTemp');
+    const coercivityVal = document.getElementById('coercivityVal');
+    const coercivityBar = document.getElementById('coercivityBar');
+    const magnetNote = document.getElementById('magnetNote');
+
+    function updateMagnetSim() {
+        const dy = parseFloat(dySlider.value);
+        dyPercentValue.textContent = `${dy.toFixed(1)}% khối lượng`;
+
+        const tempLimit = Math.round(80 + dy * 17);
+        const hcj = (0.96 + dy * 0.23).toFixed(2);
+        const barPct = Math.min(100, Math.round(30 + dy * 7));
+
+        maxOpTemp.textContent = `${tempLimit} °C`;
+        coercivityVal.textContent = `${hcj} MA/m`;
+        coercivityBar.style.width = `${barPct}%`;
+
+        if (dy === 0) {
+            magnetNote.textContent = 'Nam châm NdFeB tiêu chuẩn: dễ mất từ tính vĩnh viễn khi động cơ vượt quá 80 °C.';
+        } else if (dy < 4) {
+            magnetNote.textContent = 'Phù hợp cho thiết bị điện tử tiêu dùng, ổ cứng và động cơ công nghiệp tải nhẹ.';
+        } else if (dy <= 7) {
+            magnetNote.textContent = 'Đạt chuẩn cho động cơ kéo xe điện (EV) và máy phát điện tua-bin gió ngoài khơi.';
+        } else {
+            magnetNote.textContent = 'Cấp chịu nhiệt siêu cao (AH/EH) cho hàng không vũ trụ và động cơ hoạt động trong môi trường khắc nghiệt trên 200 °C.';
+        }
+    }
+    dySlider.addEventListener('input', updateMagnetSim);
+    updateMagnetSim();
+</script>
+
+</body>
+</html>
